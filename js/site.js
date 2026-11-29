@@ -371,6 +371,8 @@
       }
     });
 
+    refreshEmpty();
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -380,7 +382,7 @@
       var message = String(messageInput.value || "").trim().slice(0, 500);
 
       if (!name || !message) {
-        if (status) status.textContent = "please add a name and a message.";
+        if (status) status.textContent = "Please add a name and a message.";
         return;
       }
 
@@ -400,14 +402,15 @@
       }
 
       list.insertBefore(entryNode(entry), list.firstChild);
+      refreshEmpty();
       form.reset();
-      if (status) status.textContent = "thanks, " + name + ". you're in the book.";
+      if (status) status.textContent = "Thanks, " + name + ". Your entry is in the book.";
     });
 
     var clear = document.querySelector("[data-clear-guestbook]");
     if (clear) {
       clear.addEventListener("click", function () {
-        if (!window.confirm("remove the entries you signed in this browser?")) return;
+        if (!window.confirm("Remove the entries you signed in this browser?")) return;
         saved = [];
         try {
           window.localStorage.removeItem(KEY);
@@ -417,7 +420,8 @@
         Array.prototype.forEach.call(list.querySelectorAll(".entry--local"), function (node) {
           node.remove();
         });
-        if (status) status.textContent = "your entries were removed from this browser.";
+        refreshEmpty();
+        if (status) status.textContent = "Your entries were removed from this browser.";
       });
     }
   }
