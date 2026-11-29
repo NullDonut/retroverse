@@ -39,42 +39,77 @@
       <p class="lead">Eight starting points for a project that feels like it came from another decade. Use one, combine a few, or make something else.</p>
     </section>
 
-    <section class="section" aria-labelledby="list-title">
+    <section class="section section--dark section--ideas" aria-labelledby="list-title">
+      <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <h2 id="list-title">Eight starting points</h2>
-      <ul class="ideas">
-        <li class="idea">
-          <h3>Text adventure</h3>
-          <p>A game where you type commands to move through rooms, starting with one room and three objects.</p>
-        </li>
-        <li class="idea">
-          <h3>Dial-up bulletin board</h3>
-          <p>A text message board with menus, posts, and replies.</p>
-        </li>
-        <li class="idea">
-          <h3>Chiptune tracker</h3>
-          <p>A tool for writing music with square, triangle, and noise channels, and one pattern is enough to start.</p>
-        </li>
-        <li class="idea">
-          <h3>Personal homepage</h3>
-          <p>A site about something you like, with a guestbook and a links page.</p>
-        </li>
-        <li class="idea">
-          <h3>Virtual pet</h3>
-          <p>A small creature that needs food and attention over time.</p>
-        </li>
-        <li class="idea">
-          <h3>Black and white paint app</h3>
-          <p>A drawing program with two colours and four tools.</p>
-        </li>
-        <li class="idea">
-          <h3>A desktop in the browser</h3>
-          <p>Draggable windows, a calculator, and a few small apps.</p>
-        </li>
-        <li class="idea">
-          <h3>Hardware</h3>
-          <p>A macropad, a small speaker, or a handheld, with a working prototype as the goal.</p>
-        </li>
+      <div class="shelf" data-shelf hidden>
+        <ul class="shelf__grid" role="list">
+          <li><button class="spine" type="button" aria-expanded="false" aria-controls="idea-1" data-idea><span class="spine__name">Text adventure</span></button></li>
+          <li><button class="spine spine--orange" type="button" aria-expanded="false" aria-controls="idea-2" data-idea><span class="spine__name">Dial-up bulletin board</span></button></li>
+          <li><button class="spine spine--green" type="button" aria-expanded="false" aria-controls="idea-3" data-idea><span class="spine__name">Chiptune tracker</span></button></li>
+          <li><button class="spine spine--teal" type="button" aria-expanded="false" aria-controls="idea-4" data-idea><span class="spine__name">Paint program</span></button></li>
+          <li><button class="spine" type="button" aria-expanded="false" aria-controls="idea-5" data-idea><span class="spine__name">Personal homepage</span></button></li>
+          <li><button class="spine spine--orange" type="button" aria-expanded="false" aria-controls="idea-6" data-idea><span class="spine__name">Virtual pet</span></button></li>
+          <li><button class="spine spine--green" type="button" aria-expanded="false" aria-controls="idea-7" data-idea><span class="spine__name">Fake desktop</span></button></li>
+          <li><button class="spine spine--teal" type="button" aria-expanded="false" aria-controls="idea-8" data-idea><span class="spine__name">Hardware</span></button></li>
+        </ul>
+        <div class="shelf__panels">
+          <div class="shelf__panel" id="idea-1" data-panel hidden>
+            <h3>Text adventure</h3>
+            <p>A game where you type commands to move through rooms, starting with one room and three objects.</p>
+            <p class="shelf__start"><strong>Start with:</strong> three rooms and one locked door.</p>
+          </div>
+          <div class="shelf__panel" id="idea-2" data-panel hidden>
+            <h3>Dial-up bulletin board</h3>
+            <p>A text message board with menus, posts, and replies.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one menu, one board, and a reply button.</p>
+          </div>
+          <div class="shelf__panel" id="idea-3" data-panel hidden>
+            <h3>Chiptune tracker</h3>
+            <p>A tool for writing music with square, triangle, and noise channels, and one pattern is enough to start.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one pattern and three channels.</p>
+          </div>
+          <div class="shelf__panel" id="idea-4" data-panel hidden>
+            <h3>Paint program</h3>
+            <p>A drawing program with two colours and four tools.</p>
+            <p class="shelf__start"><strong>Start with:</strong> a canvas, a pencil, and an eraser.</p>
+          </div>
+          <div class="shelf__panel" id="idea-5" data-panel hidden>
+            <h3>Personal homepage</h3>
+            <p>A site about something you like, with a guestbook and a links page.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one page, a guestbook, and a links list.</p>
+          </div>
+          <div class="shelf__panel" id="idea-6" data-panel hidden>
+            <h3>Virtual pet</h3>
+            <p>A small creature that needs food and attention over time.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one creature and two needs.</p>
+          </div>
+          <div class="shelf__panel" id="idea-7" data-panel hidden>
+            <h3>Fake desktop</h3>
+            <p>Draggable windows, a calculator, and a few small apps.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one window you can drag.</p>
+          </div>
+          <div class="shelf__panel" id="idea-8" data-panel hidden>
+            <h3>Hardware</h3>
+            <p>A macropad, a small speaker, or a handheld, with a working prototype as the goal.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one button and one working prototype.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button" type="button" data-pick>Pick one for me</button>
+        </div>
+      </div>
+      <ul class="ideas" data-ideas-fallback>
+        <li class="idea"><h3>Text adventure</h3><p>A game where you type commands to move through rooms, starting with one room and three objects.</p></li>
+        <li class="idea"><h3>Dial-up bulletin board</h3><p>A text message board with menus, posts, and replies.</p></li>
+        <li class="idea"><h3>Chiptune tracker</h3><p>A tool for writing music with square, triangle, and noise channels, and one pattern is enough to start.</p></li>
+        <li class="idea"><h3>Paint program</h3><p>A drawing program with two colours and four tools.</p></li>
+        <li class="idea"><h3>Personal homepage</h3><p>A site about something you like, with a guestbook and a links page.</p></li>
+        <li class="idea"><h3>Virtual pet</h3><p>A small creature that needs food and attention over time.</p></li>
+        <li class="idea"><h3>Fake desktop</h3><p>Draggable windows, a calculator, and a few small apps.</p></li>
+        <li class="idea"><h3>Hardware</h3><p>A macropad, a small speaker, or a handheld, with a working prototype as the goal.</p></li>
       </ul>
+      <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </section>
 
     <section class="section" aria-labelledby="retro-title">

@@ -102,34 +102,78 @@
       </ol>
     </section>
 
-    <section class="section section--ideas" aria-labelledby="ideas-title">
+    <section class="section section--dark section--ideas" aria-labelledby="ideas-title">
+      <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <h2 id="ideas-title">Ideas</h2>
       <p class="lead">An old computer is optional. The project just needs to feel like it could have run on one.</p>
-      <ul class="ideas">
-        <li class="idea">
-          <h3>Text adventure</h3>
-          <p>A game where you type commands to move through rooms, starting with one room and three objects.</p>
-        </li>
-        <li class="idea">
-          <h3>Dial-up bulletin board</h3>
-          <p>A text message board with menus, posts, and replies.</p>
-        </li>
-        <li class="idea">
-          <h3>Chiptune tracker</h3>
-          <p>A tool for writing music with square, triangle, and noise channels, and one pattern is enough to start.</p>
-        </li>
-        <li class="idea">
-          <h3>Personal homepage</h3>
-          <p>A site about something you like, with a guestbook and a links page.</p>
-        </li>
-        <li class="idea">
-          <h3>Virtual pet</h3>
-          <p>A small creature that needs food and attention over time.</p>
-        </li>
-      </ul>
-      <div class="actions">
-        <a class="link-strong" href="ideas.html">All eight ideas</a>
+      <div class="shelf" data-shelf hidden>
+        <ul class="shelf__grid" role="list">
+          <li><button class="spine" type="button" aria-expanded="false" aria-controls="idea-1" data-idea><span class="spine__name">Text adventure</span></button></li>
+          <li><button class="spine spine--orange" type="button" aria-expanded="false" aria-controls="idea-2" data-idea><span class="spine__name">Dial-up bulletin board</span></button></li>
+          <li><button class="spine spine--green" type="button" aria-expanded="false" aria-controls="idea-3" data-idea><span class="spine__name">Chiptune tracker</span></button></li>
+          <li><button class="spine spine--teal" type="button" aria-expanded="false" aria-controls="idea-4" data-idea><span class="spine__name">Paint program</span></button></li>
+          <li><button class="spine" type="button" aria-expanded="false" aria-controls="idea-5" data-idea><span class="spine__name">Personal homepage</span></button></li>
+          <li><button class="spine spine--orange" type="button" aria-expanded="false" aria-controls="idea-6" data-idea><span class="spine__name">Virtual pet</span></button></li>
+          <li><button class="spine spine--green" type="button" aria-expanded="false" aria-controls="idea-7" data-idea><span class="spine__name">Fake desktop</span></button></li>
+          <li><button class="spine spine--teal" type="button" aria-expanded="false" aria-controls="idea-8" data-idea><span class="spine__name">Hardware</span></button></li>
+        </ul>
+        <div class="shelf__panels">
+          <div class="shelf__panel" id="idea-1" data-panel hidden>
+            <h3>Text adventure</h3>
+            <p>A game where you type commands to move through rooms, starting with one room and three objects.</p>
+            <p class="shelf__start"><strong>Start with:</strong> three rooms and one locked door.</p>
+          </div>
+          <div class="shelf__panel" id="idea-2" data-panel hidden>
+            <h3>Dial-up bulletin board</h3>
+            <p>A text message board with menus, posts, and replies.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one menu, one board, and a reply button.</p>
+          </div>
+          <div class="shelf__panel" id="idea-3" data-panel hidden>
+            <h3>Chiptune tracker</h3>
+            <p>A tool for writing music with square, triangle, and noise channels, and one pattern is enough to start.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one pattern and three channels.</p>
+          </div>
+          <div class="shelf__panel" id="idea-4" data-panel hidden>
+            <h3>Paint program</h3>
+            <p>A drawing program with two colours and four tools.</p>
+            <p class="shelf__start"><strong>Start with:</strong> a canvas, a pencil, and an eraser.</p>
+          </div>
+          <div class="shelf__panel" id="idea-5" data-panel hidden>
+            <h3>Personal homepage</h3>
+            <p>A site about something you like, with a guestbook and a links page.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one page, a guestbook, and a links list.</p>
+          </div>
+          <div class="shelf__panel" id="idea-6" data-panel hidden>
+            <h3>Virtual pet</h3>
+            <p>A small creature that needs food and attention over time.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one creature and two needs.</p>
+          </div>
+          <div class="shelf__panel" id="idea-7" data-panel hidden>
+            <h3>Fake desktop</h3>
+            <p>Draggable windows, a calculator, and a few small apps.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one window you can drag.</p>
+          </div>
+          <div class="shelf__panel" id="idea-8" data-panel hidden>
+            <h3>Hardware</h3>
+            <p>A macropad, a small speaker, or a handheld, with a working prototype as the goal.</p>
+            <p class="shelf__start"><strong>Start with:</strong> one button and one working prototype.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button" type="button" data-pick>Pick one for me</button>
+        </div>
       </div>
+      <ul class="ideas" data-ideas-fallback>
+        <li class="idea"><h3>Text adventure</h3><p>A game where you type commands to move through rooms, starting with one room and three objects.</p></li>
+        <li class="idea"><h3>Dial-up bulletin board</h3><p>A text message board with menus, posts, and replies.</p></li>
+        <li class="idea"><h3>Chiptune tracker</h3><p>A tool for writing music with square, triangle, and noise channels, and one pattern is enough to start.</p></li>
+        <li class="idea"><h3>Paint program</h3><p>A drawing program with two colours and four tools.</p></li>
+        <li class="idea"><h3>Personal homepage</h3><p>A site about something you like, with a guestbook and a links page.</p></li>
+        <li class="idea"><h3>Virtual pet</h3><p>A small creature that needs food and attention over time.</p></li>
+        <li class="idea"><h3>Fake desktop</h3><p>Draggable windows, a calculator, and a few small apps.</p></li>
+        <li class="idea"><h3>Hardware</h3><p>A macropad, a small speaker, or a handheld, with a working prototype as the goal.</p></li>
+      </ul>
+      <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </section>
 
     <section class="section section--shop" aria-labelledby="shop-title">
@@ -190,9 +234,41 @@
         <a class="link-strong" href="faq.html">Read all nine questions</a>
       </div>
     </section>
+
+    <section class="section section--dark section--cta" aria-labelledby="cta-title">
+      <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="cta">
+        <svg class="cta__cassette" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+          <rect class="cassette__shell" x="1" y="1" width="298" height="188" rx="2"/>
+          <rect class="cassette__label" x="16" y="14" width="268" height="88" rx="1"/>
+          <text class="cassette__wordmark" x="30" y="42">YOUR FIRST TAPE</text>
+          <text class="cassette__tagline" x="30" y="62">is waiting.</text>
+          <g>
+            <rect class="cassette__stripe--red" x="30" y="74" width="60" height="6"/>
+            <rect class="cassette__stripe--orange" x="90" y="74" width="60" height="6"/>
+            <rect class="cassette__stripe--green" x="150" y="74" width="60" height="6"/>
+            <rect class="cassette__stripe--teal" x="210" y="74" width="60" height="6"/>
+          </g>
+          <rect class="cassette__window" x="40" y="108" width="220" height="50" rx="1"/>
+          <path class="cassette__tape" d="M109 133h82"/>
+          <g class="cassette__spool">
+            <circle class="cassette__reel" cx="92" cy="133" r="17"/>
+            <path class="cassette__spoke" d="M92 133V118M92 133l13 7.5M92 133l-13 7.5"/>
+            <circle class="cassette__hub" cx="92" cy="133" r="4.5"/>
+          </g>
+          <g class="cassette__spool">
+            <circle class="cassette__reel" cx="208" cy="133" r="17"/>
+            <path class="cassette__spoke" d="M208 133V118M208 133l13 7.5M208 133l-13 7.5"/>
+            <circle class="cassette__hub" cx="208" cy="133" r="4.5"/>
+          </g>
+        </svg>
+        <h2 id="cta-title" class="visually-hidden">Your first tape is waiting.</h2>
+        <p class="cta__line">RSVP and you'll get an email when Retroverse opens.</p>
+        <a class="button" href="https://rsvp.soon.it/retroverse/">RSVP for Retroverse</a>
+      </div>
+    </section>
   </main>
   <footer class="footer">
-    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="footer__inner">
       <svg class="footer__cassette" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
         <rect class="cassette__shell" x="1" y="1" width="298" height="188" rx="2"/>
@@ -218,6 +294,7 @@
         </g>
       </svg>
       <div class="footer__text">
+        <!-- OWNER: add your name or a one-line personal note here. -->
         <p><strong>Retroverse</strong> is a free Hack Club program for ages 13-18, anywhere. It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>.</p>
         <ul class="footer__links">
           <li><a href="https://rsvp.soon.it/retroverse/">RSVP</a></li>
