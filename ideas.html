@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,105 +8,78 @@
   <meta name="theme-color" content="#2B2B2E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ideas | Retroverse">
-  <meta property="og:description" content="Eight starting points for a project that feels like another decade.">
-  <meta property="og:image" content="img/floppy.jpg">
+  <meta property="og:description" content="Eight starting points for a Retroverse project, plus a few ways to make a project feel like it came from another decade.">
+  <meta property="og:image" content="img/handheld.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-ideas">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-
 <div class="site">
-
   <header class="masthead">
     <div class="masthead__inner">
-      <div class="masthead__top">
-        <a class="flag" href="https://hackclub.com/" aria-label="Hack Club">
-          <img src="img/flag-orpheus.svg" alt="Hack Club" width="72" height="41">
-        </a>
-        <div class="brand">
-          <a class="brand__name" href="index.html">RETROVERSE</a>
-          <p class="brand__tagline">Build something old. Get something old.</p>
-          <p class="brand__meta">A free Hack Club program for ages 13–18, anywhere.</p>
-        </div>
+      <div class="masthead__bar">
+        <a class="wordmark" href="index.html">RETROVERSE</a>
         <a class="button" href="https://rsvp.soon.it/retroverse/">RSVP</a>
       </div>
       <nav class="nav" aria-label="Main">
-        <a href="index.html">Home</a>
         <a href="index.html#how">How it works</a>
         <a href="ideas.html" aria-current="page">Ideas</a>
         <a href="shop.html">Shop</a>
         <a href="faq.html">Questions</a>
         <a href="guestbook.html">Guestbook</a>
-        <a href="links.html">Links</a>
       </nav>
     </div>
-    <div class="stripes" aria-hidden="true"></div>
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   </header>
-
   <main id="main" class="main">
-
-    <section class="section hero hero--page" aria-labelledby="ideas-title">
-      <div class="hero__text">
-        <h1 id="ideas-title">Ideas</h1>
-        <p class="lead">Eight starting points for a project that feels like it came from another decade. Use one, combine a few, or make something else.</p>
-        <div class="actions">
-          <button class="button" type="button" data-pick>Pick one for me</button>
-          <a href="guestbook.html">Tell us your idea</a>
-        </div>
-        <p class="pick-status" id="pick-status" aria-live="polite"></p>
-      </div>
-      <figure class="photo">
-        <img src="img/floppy.jpg" alt="A grey 3.5 inch IBM floppy disk with a printed label" width="1024" height="683" loading="lazy">
-        <!-- OWNER: replace this with a photo of your own gear or desk. -->
-        <figcaption>A 3.5-inch floppy disk.</figcaption>
-      </figure>
+    <section class="section section--hero" aria-labelledby="ideas-title">
+      <h1 id="ideas-title">Ideas</h1>
+      <p class="lead">Eight starting points for a project that feels like it came from another decade. Use one, combine a few, or make something else.</p>
     </section>
 
     <section class="section" aria-labelledby="list-title">
       <h2 id="list-title">Eight starting points</h2>
       <ul class="ideas">
-        <li class="idea" data-idea>
+        <li class="idea">
           <h3>Text adventure</h3>
-          <p>A game where you type commands to move through rooms and solve puzzles. Start with one room and a few objects.</p>
+          <p>A game where you type commands to move through rooms, starting with one room and three objects.</p>
         </li>
-        <li class="idea" data-idea>
+        <li class="idea">
           <h3>Dial-up bulletin board</h3>
-          <p>A text-based message board with menus, posts, and replies.</p>
+          <p>A text message board with menus, posts, and replies.</p>
         </li>
-        <li class="idea" data-idea>
-          <h3>Black and white paint app</h3>
-          <p>A small drawing program with a fixed palette and simple tools.</p>
-        </li>
-        <li class="idea" data-idea>
+        <li class="idea">
           <h3>Chiptune tracker</h3>
-          <p>A tool for writing music with square, triangle, and noise channels. One pattern and four bars is enough to start.</p>
+          <p>A tool for writing music with square, triangle, and noise channels, and one pattern is enough to start.</p>
         </li>
-        <li class="idea" data-idea>
-          <h3>A desktop in the browser</h3>
-          <p>Draggable windows, a working calculator, and a few small apps.</p>
+        <li class="idea">
+          <h3>Personal homepage</h3>
+          <p>A site about something you like, with a guestbook and a links page.</p>
         </li>
-        <li class="idea" data-idea>
+        <li class="idea">
           <h3>Virtual pet</h3>
           <p>A small creature that needs food and attention over time.</p>
         </li>
-        <li class="idea" data-idea>
-          <h3>Personal homepage</h3>
-          <p>A site about something you like. Add a guestbook, a links page, and a background you made yourself.</p>
+        <li class="idea">
+          <h3>Black and white paint app</h3>
+          <p>A drawing program with two colours and four tools.</p>
         </li>
-        <li class="idea" data-idea>
+        <li class="idea">
+          <h3>A desktop in the browser</h3>
+          <p>Draggable windows, a calculator, and a few small apps.</p>
+        </li>
+        <li class="idea">
           <h3>Hardware</h3>
-          <p>Build a macropad, a small speaker, or a handheld. A working prototype is enough.</p>
+          <p>A macropad, a small speaker, or a handheld, with a working prototype as the goal.</p>
         </li>
       </ul>
-      <!-- OWNER: add your own project ideas or examples here. -->
     </section>
-
-    <hr class="stripe-rule" aria-hidden="true">
 
     <section class="section" aria-labelledby="retro-title">
       <h2 id="retro-title">What counts as retro</h2>
-      <p>A project can feel retro in several ways. Use the look if you want: pixels, beige plastic, old type, dithering. A self-imposed limit works too, such as four colours, text only, a small file size, or one font. You can also use real old hardware or software, including a machine from the attic, an emulator, a cassette, or a terminal. If you are not sure, ask on the <a href="https://hackclub.com/slack">Hack Club Slack</a>.</p>
+      <p>Retro can be a look: pixels, beige plastic, old type, dithering. A self-imposed limit works too, such as four colours, text only, a small file size, or one font. Real old hardware or software counts as well, including a machine from the attic, an emulator, a cassette, or a terminal. If you are not sure, ask on the <a href="https://hackclub.com/slack">Hack Club Slack</a>.</p>
     </section>
 
     <section class="section" aria-labelledby="start-title">
@@ -115,33 +88,53 @@
       <p>You will need a text editor and a browser. You do not need to know a framework before you start.</p>
       <div class="actions">
         <a class="button" href="https://hackclub.com/slack">Join the Slack</a>
-        <a href="faq.html">Read the questions</a>
+        <a class="link-strong" href="faq.html">Read the questions</a>
       </div>
     </section>
-
   </main>
-
-  <div class="stripes" aria-hidden="true"></div>
   <footer class="footer">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="footer__inner">
-      <div class="footer__about">
-        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13–18, anywhere.</p>
-        <p>It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>. <a href="https://rsvp.soon.it/retroverse/">RSVP</a>.</p>
-      </div>
-      <div class="footer__meta">
+      <svg class="footer__cassette" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+        <rect class="cassette__shell" x="1" y="1" width="298" height="188" rx="2"/>
+        <rect class="cassette__label" x="16" y="14" width="268" height="88" rx="1"/>
+        <text class="cassette__wordmark" x="30" y="48">RETROVERSE</text>
+        <g>
+          <rect class="cassette__stripe--red" x="30" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--orange" x="90" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--green" x="150" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--teal" x="210" y="74" width="60" height="6"/>
+        </g>
+        <rect class="cassette__window" x="40" y="108" width="220" height="50" rx="1"/>
+        <path class="cassette__tape" d="M109 133h82"/>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="92" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M92 133V118M92 133l13 7.5M92 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="92" cy="133" r="4.5"/>
+        </g>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="208" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M208 133V118M208 133l13 7.5M208 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="208" cy="133" r="4.5"/>
+        </g>
+      </svg>
+      <div class="footer__text">
+        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13-18, anywhere. It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>.</p>
+        <ul class="footer__links">
+          <li><a href="https://rsvp.soon.it/retroverse/">RSVP</a></li>
+          <li><a href="links.html">Links</a></li>
+          <li><a href="links.html#credits">Photo credits</a></li>
+          <li><a href="https://github.com/NullDonut/retroverse">Source</a></li>
+        </ul>
         <div class="player">
-          <span class="player__label">Theme</span>
-          <button type="button" data-midi aria-pressed="false">Play</button>
+          <span class="player__name">Retroverse theme</span>
+          <button class="button button--shell" type="button" data-midi aria-pressed="false">Play</button>
         </div>
-        <p class="counter">Visitors: <span data-counter>000000</span></p>
-        <p class="footer__small">Last updated 29 November 2026. <a href="links.html#credits">Photo credits</a>.</p>
+        <p class="footer__meta">No tracking, no cookies. Last updated 29 November 2026.</p>
       </div>
     </div>
-    <p class="footer__note">No tracking, no cookies. The visitor counter is stored in your browser. <!-- OWNER: add your name or a personal note here if you want. --></p>
   </footer>
-
 </div>
-
 <script src="js/site.js"></script>
 </body>
 </html>

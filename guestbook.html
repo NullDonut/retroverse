@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,83 +8,62 @@
   <meta name="theme-color" content="#2B2B2E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Guestbook | Retroverse">
-  <meta property="og:description" content="Sign the guestbook. Tell us what you are building.">
-  <meta property="og:image" content="img/floppy.jpg">
+  <meta property="og:description" content="Sign the Retroverse guestbook. Tell us what you are building, or just say hello.">
+  <meta property="og:image" content="img/handheld.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-guestbook">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-
 <div class="site">
-
   <header class="masthead">
     <div class="masthead__inner">
-      <div class="masthead__top">
-        <a class="flag" href="https://hackclub.com/" aria-label="Hack Club">
-          <img src="img/flag-orpheus.svg" alt="Hack Club" width="72" height="41">
-        </a>
-        <div class="brand">
-          <a class="brand__name" href="index.html">RETROVERSE</a>
-          <p class="brand__tagline">Build something old. Get something old.</p>
-          <p class="brand__meta">A free Hack Club program for ages 13–18, anywhere.</p>
-        </div>
+      <div class="masthead__bar">
+        <a class="wordmark" href="index.html">RETROVERSE</a>
         <a class="button" href="https://rsvp.soon.it/retroverse/">RSVP</a>
       </div>
       <nav class="nav" aria-label="Main">
-        <a href="index.html">Home</a>
         <a href="index.html#how">How it works</a>
         <a href="ideas.html">Ideas</a>
         <a href="shop.html">Shop</a>
         <a href="faq.html">Questions</a>
         <a href="guestbook.html" aria-current="page">Guestbook</a>
-        <a href="links.html">Links</a>
       </nav>
     </div>
-    <div class="stripes" aria-hidden="true"></div>
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   </header>
-
   <main id="main" class="main">
-
-    <section class="section" aria-labelledby="gb-title">
+    <section class="section section--hero" aria-labelledby="gb-title">
       <h1 id="gb-title">Guestbook</h1>
-      <p class="lead">Tell us what you are building, or just say hello. Entries are saved in this browser.</p>
+      <p class="lead">Sign the guestbook. Entries stay in this browser for now.</p>
     </section>
 
-    <section class="section" aria-label="Sign the guestbook">
-      <div class="guestbook-layout">
-        <form class="form-panel" data-guestbook novalidate>
-          <div class="field">
-            <label for="gb-name">Name</label>
-            <input id="gb-name" name="name" type="text" maxlength="40" autocomplete="nickname" required>
-          </div>
-          <div class="field">
-            <label for="gb-location">Location (optional)</label>
-            <input id="gb-location" name="location" type="text" maxlength="40">
-          </div>
-          <div class="field">
-            <label for="gb-website">Website (optional)</label>
-            <input id="gb-website" name="website" type="url" maxlength="120" placeholder="https://...">
-          </div>
-          <div class="field">
-            <label for="gb-message">Message</label>
-            <textarea id="gb-message" name="message" maxlength="500" required></textarea>
-          </div>
-          <button class="button" type="submit">Sign the guestbook</button>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-          <p class="form-note">Entries are saved in your browser. Nothing leaves this page. A real guestbook will come with the program. <button type="button" class="linkish" data-clear-guestbook>Clear my entries</button></p>
-        </form>
-
-        <aside class="rules-box" aria-labelledby="rules-title">
-          <h2 id="rules-title">House rules</h2>
-          <ul>
-            <li>Be respectful.</li>
-            <li>No spam or abusive links.</li>
-            <li>Entries are saved in this browser for now.</li>
-          </ul>
-          <p class="form-note">A real guestbook needs a server. This one is a local demo.</p>
-        </aside>
-      </div>
+    <section class="section" aria-labelledby="sign-title">
+      <h2 id="sign-title">Leave a note</h2>
+      <form class="form" data-guestbook novalidate>
+        <div class="field">
+          <label for="gb-name">Name</label>
+          <input id="gb-name" name="name" type="text" maxlength="40" autocomplete="nickname" required>
+        </div>
+        <div class="field">
+          <label for="gb-location">Location (optional)</label>
+          <input id="gb-location" name="location" type="text" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="gb-website">Website (optional)</label>
+          <input id="gb-website" name="website" type="url" maxlength="120" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="gb-message">Message</label>
+          <textarea id="gb-message" name="message" maxlength="500" required></textarea>
+        </div>
+        <button class="button" type="submit">Sign the guestbook</button>
+        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+        <p class="form__note">Entries are saved in your browser. Nothing leaves this page.</p>
+        <p><button class="linkish" type="button" data-clear-guestbook>Clear my entries</button></p>
+      </form>
+      <noscript><p class="form__note">The guestbook needs JavaScript. The rest of the site works without it.</p></noscript>
     </section>
 
     <section class="section" aria-labelledby="entries-title">
@@ -92,32 +71,51 @@
       <div class="entries" data-entries>
         <p class="empty" data-empty-entries>No entries yet. Yours will be the first.</p>
       </div>
-      <!-- OWNER: add real guestbook entries here if you have them. -->
     </section>
-
   </main>
-
-  <div class="stripes" aria-hidden="true"></div>
   <footer class="footer">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="footer__inner">
-      <div class="footer__about">
-        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13–18, anywhere.</p>
-        <p>It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>. <a href="https://rsvp.soon.it/retroverse/">RSVP</a>.</p>
-      </div>
-      <div class="footer__meta">
+      <svg class="footer__cassette" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+        <rect class="cassette__shell" x="1" y="1" width="298" height="188" rx="2"/>
+        <rect class="cassette__label" x="16" y="14" width="268" height="88" rx="1"/>
+        <text class="cassette__wordmark" x="30" y="48">RETROVERSE</text>
+        <g>
+          <rect class="cassette__stripe--red" x="30" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--orange" x="90" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--green" x="150" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--teal" x="210" y="74" width="60" height="6"/>
+        </g>
+        <rect class="cassette__window" x="40" y="108" width="220" height="50" rx="1"/>
+        <path class="cassette__tape" d="M109 133h82"/>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="92" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M92 133V118M92 133l13 7.5M92 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="92" cy="133" r="4.5"/>
+        </g>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="208" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M208 133V118M208 133l13 7.5M208 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="208" cy="133" r="4.5"/>
+        </g>
+      </svg>
+      <div class="footer__text">
+        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13-18, anywhere. It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>.</p>
+        <ul class="footer__links">
+          <li><a href="https://rsvp.soon.it/retroverse/">RSVP</a></li>
+          <li><a href="links.html">Links</a></li>
+          <li><a href="links.html#credits">Photo credits</a></li>
+          <li><a href="https://github.com/NullDonut/retroverse">Source</a></li>
+        </ul>
         <div class="player">
-          <span class="player__label">Theme</span>
-          <button type="button" data-midi aria-pressed="false">Play</button>
+          <span class="player__name">Retroverse theme</span>
+          <button class="button button--shell" type="button" data-midi aria-pressed="false">Play</button>
         </div>
-        <p class="counter">Visitors: <span data-counter>000000</span></p>
-        <p class="footer__small">Last updated 29 November 2026. <a href="links.html#credits">Photo credits</a>.</p>
+        <p class="footer__meta">No tracking, no cookies. Last updated 29 November 2026.</p>
       </div>
     </div>
-    <p class="footer__note">No tracking, no cookies. The visitor counter is stored in your browser. <!-- OWNER: add your name or a personal note here if you want. --></p>
   </footer>
-
 </div>
-
 <script src="js/site.js"></script>
 </body>
 </html>

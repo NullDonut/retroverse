@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges" role="img" aria-label="Retroverse">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Retroverse">
   <rect width="32" height="32" fill="#2B2B2E"/>
-  <rect x="3" y="4" width="26" height="24" fill="#F5E9DA" stroke="#232325" stroke-width="1"/>
-  <rect x="6" y="7" width="20" height="10" fill="#F5E9DA" stroke="#232325" stroke-width="1"/>
-  <circle cx="11" cy="12" r="3" fill="none" stroke="#232325" stroke-width="1"/>
-  <circle cx="21" cy="12" r="3" fill="none" stroke="#232325" stroke-width="1"/>
-  <rect x="12" y="16" width="8" height="1" fill="#232325"/>
-  <rect x="4" y="22" width="6" height="4" fill="#D9453B"/>
-  <rect x="10" y="22" width="6" height="4" fill="#EE8A2B"/>
-  <rect x="16" y="22" width="6" height="4" fill="#A8BF48"/>
-  <rect x="22" y="22" width="6" height="4" fill="#2BA6A2"/>
+  <rect x="3" y="5" width="26" height="22" rx="1" fill="#F5E9DA"/>
+  <rect x="6" y="8" width="20" height="7" rx="1" fill="#F5E9DA" stroke="#1F1F21" stroke-width="1"/>
+  <rect x="6" y="17" width="20" height="6" rx="1" fill="#1F1F21"/>
+  <circle cx="11" cy="20" r="2" fill="#F5E9DA"/>
+  <circle cx="21" cy="20" r="2" fill="#F5E9DA"/>
+  <rect x="6" y="15" width="5" height="1" fill="#D9453B"/>
+  <rect x="11" y="15" width="5" height="1" fill="#EE8A2B"/>
+  <rect x="16" y="15" width="5" height="1" fill="#A8BF48"/>
+  <rect x="21" y="15" width="5" height="1" fill="#2BA6A2"/>
 </svg>

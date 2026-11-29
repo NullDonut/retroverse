@@ -1,165 +1,130 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Links | Retroverse</title>
-  <meta name="description" content="Sites we like, a button you can use, and the credits for the Retroverse homepage.">
+  <meta name="description" content="Sites we like, plus the credits for this one.">
   <meta name="theme-color" content="#2B2B2E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Links | Retroverse">
-  <meta property="og:description" content="Sites we like, a button you can use, and the credits.">
-  <meta property="og:image" content="img/computer.jpg">
+  <meta property="og:description" content="Sites we like, plus the credits for this one.">
+  <meta property="og:image" content="img/handheld.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-links">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-
 <div class="site">
-
   <header class="masthead">
     <div class="masthead__inner">
-      <div class="masthead__top">
-        <a class="flag" href="https://hackclub.com/" aria-label="Hack Club">
-          <img src="img/flag-orpheus.svg" alt="Hack Club" width="72" height="41">
-        </a>
-        <div class="brand">
-          <a class="brand__name" href="index.html">RETROVERSE</a>
-          <p class="brand__tagline">Build something old. Get something old.</p>
-          <p class="brand__meta">A free Hack Club program for ages 13–18, anywhere.</p>
-        </div>
+      <div class="masthead__bar">
+        <a class="wordmark" href="index.html">RETROVERSE</a>
         <a class="button" href="https://rsvp.soon.it/retroverse/">RSVP</a>
       </div>
       <nav class="nav" aria-label="Main">
-        <a href="index.html">Home</a>
         <a href="index.html#how">How it works</a>
         <a href="ideas.html">Ideas</a>
         <a href="shop.html">Shop</a>
         <a href="faq.html">Questions</a>
         <a href="guestbook.html">Guestbook</a>
-        <a href="links.html" aria-current="page">Links</a>
       </nav>
     </div>
-    <div class="stripes" aria-hidden="true"></div>
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   </header>
-
   <main id="main" class="main">
-
-    <section class="section" aria-labelledby="links-title">
+    <section class="section section--hero" aria-labelledby="links-title">
       <h1 id="links-title">Links</h1>
-      <p class="lead">Sites we like, plus the people who made this program possible. Pick one, or let the machine decide.</p>
-      <div class="actions">
-        <button class="button" type="button" data-random-site>Take me somewhere</button>
-        <a href="guestbook.html">Suggest a link</a>
-      </div>
+      <p class="lead">Sites we like, plus the credits for this one.</p>
     </section>
 
-    <section class="section" aria-label="Sites we like">
+    <section class="section" aria-labelledby="sites-title">
+      <h2 id="sites-title">Sites we like</h2>
       <ul class="link-list">
         <li class="link-item">
           <h3>Hack Club</h3>
-          <p>A nonprofit and community of teenagers who make things.</p>
-          <a href="https://hackclub.com/" data-tour-site>hackclub.com</a>
+          <p>A nonprofit and a community of teenagers who make things.</p>
+          <a href="https://hackclub.com/">hackclub.com</a>
         </li>
         <li class="link-item">
           <h3>Hackatime</h3>
           <p>The time tracker used to count hours for Retroverse.</p>
-          <a href="https://hackatime.hackclub.com/" data-tour-site>hackatime.hackclub.com</a>
+          <a href="https://hackatime.hackclub.com/">hackatime.hackclub.com</a>
         </li>
         <li class="link-item">
           <h3>Neocities</h3>
           <p>Free hosting for personal homepages.</p>
-          <a href="https://neocities.org/" data-tour-site>neocities.org</a>
+          <a href="https://neocities.org/">neocities.org</a>
         </li>
         <li class="link-item">
           <h3>Internet Archive</h3>
           <p>The Wayback Machine. An archive of old websites.</p>
-          <a href="https://web.archive.org/" data-tour-site>web.archive.org</a>
-        </li>
-        <li class="link-item">
-          <h3>Geocities.ws</h3>
-          <p>A preservation project for Geocities-era homepages.</p>
-          <a href="https://www.geocities.ws/" data-tour-site>geocities.ws</a>
+          <a href="https://web.archive.org/">web.archive.org</a>
         </li>
         <li class="link-item">
           <h3>Fluffy's World</h3>
           <p>A personal site last revised in 1995.</p>
-          <a href="http://www.fluffy.com/fluffy/Fluffyhome.html" data-tour-site>fluffy.com</a>
-        </li>
-        <li class="link-item">
-          <h3>fairygore</h3>
-          <p>A personal diary and art site.</p>
-          <a href="https://fairygore.neocities.org/" data-tour-site>fairygore.neocities.org</a>
-        </li>
-        <li class="link-item">
-          <h3>Cyber Beach</h3>
-          <p>A 1996 time capsule.</p>
-          <a href="http://cyber-beach.com/" data-tour-site>cyber-beach.com</a>
-        </li>
-        <li class="link-item">
-          <h3>The original Retroverse</h3>
-          <p>The main Retroverse site.</p>
-          <a href="https://theabdullahsaleem.github.io/Retroverse/" data-tour-site>theabdullahsaleem.github.io/Retroverse</a>
-        </li>
-        <li class="link-item">
-          <h3>Source code</h3>
-          <p>This site and the original on GitHub.</p>
-          <a href="https://github.com/TheAbdullahSaleem/Retroverse" data-tour-site>github.com/TheAbdullahSaleem/Retroverse</a>
+          <a href="http://www.fluffy.com/fluffy/Fluffyhome.html">fluffy.com</a>
         </li>
       </ul>
-    </section>
-
-    <hr class="stripe-rule" aria-hidden="true">
-
-    <section class="section" id="button-title" aria-labelledby="button-heading">
-      <h2 id="button-heading">Button</h2>
-      <p>Take this button for your own homepage. Link it back if you use it.</p>
-      <div class="button-trade">
-        <img src="img/button-retroverse.svg" alt="Retroverse 88 by 31 pixel button" width="88" height="31">
-        <pre class="codebox">&lt;a href="https://nulldonut.github.io/retroverse/"&gt;
-  &lt;img src="https://nulldonut.github.io/retroverse/img/button-retroverse.svg"
-       alt="Retroverse" width="88" height="31"&gt;
-&lt;/a&gt;</pre>
-      </div>
-      <p class="note">88×31. Swap in your own URL if you host a copy.</p>
-      <!-- OWNER: replace this button with your own 88×31 button. -->
     </section>
 
     <section class="section" id="credits" aria-labelledby="credits-title">
       <h2 id="credits-title">Credits</h2>
       <div class="credits">
-        <p>This is a personal homepage for Retroverse. The program is real. The visitor counter is stored in your browser.</p>
-        <p><strong>Photos.</strong> Computer by <a href="https://www.flickr.com/photos/14829735@N00/52816405092">dullhunk</a>, public domain. Handheld and instant camera from <a href="https://www.rawpixel.com/">rawpixel</a>, CC0. Walkman by <a href="https://www.flickr.com/photos/40781985@N08/53387861781">Norisa1</a>, film camera by <a href="https://www.flickr.com/photos/7467877@N07/13625372544">CapCase</a>, and floppy disk by <a href="https://www.flickr.com/photos/190213398@N06/51925161734">30pincom</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Product names belong to their owners, who are not involved with this program.</p>
-        <p><strong>Design ancestors.</strong> Geocities, <a href="http://www.fluffy.com/fluffy/Fluffyhome.html">Fluffy's World</a>, <a href="https://fairygore.neocities.org/">fairygore</a>, and <a href="http://cyber-beach.com/">Cyber Beach</a>.</p>
-        <p><strong>Made with.</strong> HTML, CSS, a little JavaScript, and no frameworks. The chiptune is original and generated in your browser with the Web Audio API.</p>
-        <p><a href="https://github.com/TheAbdullahSaleem/Retroverse">Source code on GitHub</a> / <a href="index.html">Back to the homepage</a></p>
+        <p><strong>Photos.</strong> Handheld and instant camera from <a href="https://www.rawpixel.com/">rawpixel</a>, CC0. Walkman by <a href="https://www.flickr.com/photos/40781985@N08/53387861781">Norisa1</a> and film camera by <a href="https://www.flickr.com/photos/7467877@N07/13625372544">CapCase</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+        <p><strong>Design ancestors.</strong> Geocities and <a href="http://www.fluffy.com/fluffy/Fluffyhome.html">Fluffy's World</a>.</p>
+        <p><strong>Made with.</strong> HTML, CSS, and a little JavaScript. No frameworks. The chiptune is original and generated in your browser with the Web Audio API.</p>
+        <p><strong>The program.</strong> Retroverse is by <a href="https://hackclub.com/">Hack Club</a>. The original site is at <a href="https://theabdullahsaleem.github.io/Retroverse/">theabdullahsaleem.github.io/Retroverse</a>. This rewrite's source is on <a href="https://github.com/NullDonut/retroverse">GitHub</a>.</p>
+        <p>Product names belong to their owners, who are not involved with this program.</p>
+        <p><a href="index.html">Back to the homepage</a></p>
       </div>
     </section>
-
   </main>
-
-  <div class="stripes" aria-hidden="true"></div>
   <footer class="footer">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="footer__inner">
-      <div class="footer__about">
-        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13–18, anywhere.</p>
-        <p>It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>. <a href="https://rsvp.soon.it/retroverse/">RSVP</a>.</p>
-      </div>
-      <div class="footer__meta">
+      <svg class="footer__cassette" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+        <rect class="cassette__shell" x="1" y="1" width="298" height="188" rx="2"/>
+        <rect class="cassette__label" x="16" y="14" width="268" height="88" rx="1"/>
+        <text class="cassette__wordmark" x="30" y="48">RETROVERSE</text>
+        <g>
+          <rect class="cassette__stripe--red" x="30" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--orange" x="90" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--green" x="150" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--teal" x="210" y="74" width="60" height="6"/>
+        </g>
+        <rect class="cassette__window" x="40" y="108" width="220" height="50" rx="1"/>
+        <path class="cassette__tape" d="M109 133h82"/>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="92" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M92 133V118M92 133l13 7.5M92 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="92" cy="133" r="4.5"/>
+        </g>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="208" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M208 133V118M208 133l13 7.5M208 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="208" cy="133" r="4.5"/>
+        </g>
+      </svg>
+      <div class="footer__text">
+        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13-18, anywhere. It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>.</p>
+        <ul class="footer__links">
+          <li><a href="https://rsvp.soon.it/retroverse/">RSVP</a></li>
+          <li><a href="links.html">Links</a></li>
+          <li><a href="links.html#credits">Photo credits</a></li>
+          <li><a href="https://github.com/NullDonut/retroverse">Source</a></li>
+        </ul>
         <div class="player">
-          <span class="player__label">Theme</span>
-          <button type="button" data-midi aria-pressed="false">Play</button>
+          <span class="player__name">Retroverse theme</span>
+          <button class="button button--shell" type="button" data-midi aria-pressed="false">Play</button>
         </div>
-        <p class="counter">Visitors: <span data-counter>000000</span></p>
-        <p class="footer__small">Last updated 29 November 2026. <a href="links.html#credits">Photo credits</a>.</p>
+        <p class="footer__meta">No tracking, no cookies. Last updated 29 November 2026.</p>
       </div>
     </div>
-    <p class="footer__note">No tracking, no cookies. The visitor counter is stored in your browser. <!-- OWNER: add your name or a personal note here if you want. --></p>
   </footer>
-
 </div>
-
 <script src="js/site.js"></script>
 </body>
 </html>

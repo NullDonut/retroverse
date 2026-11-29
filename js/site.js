@@ -1,64 +1,21 @@
-/* ============================================================
-   RETROVERSE — site behaviour
-   Everything here is optional. The page works without it.
-   ============================================================ */
-
+/* Retroverse behaviour. Optional: the pages read without it. */
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ----------------------------------------------------------
-     Hit counter
-     ---------------------------------------------------------- */
-
-  function initCounters() {
-    var counters = document.querySelectorAll("[data-counter]");
-    if (!counters.length) return;
-
-    var base = 1337;
-    var extra = 0;
-
-    try {
-      var stored = parseInt(window.localStorage.getItem("retroverse.visits") || "0", 10);
-      if (!isNaN(stored) && stored > 0) extra = stored;
-
-      if (!window.sessionStorage.getItem("retroverse.counted")) {
-        extra += 1;
-        window.localStorage.setItem("retroverse.visits", String(extra));
-        window.sessionStorage.setItem("retroverse.counted", "1");
-      }
-    } catch (err) {
-      extra = 1;
-    }
-
-    var total = String(base + extra).padStart(6, "0");
-
-    Array.prototype.forEach.call(counters, function (el) {
-      el.textContent = total;
-    });
-  }
-
-  /* ----------------------------------------------------------
-     Chiptune player
-     ---------------------------------------------------------- */
-
-  function initMidi() {
+  /* Chiptune player. One button, no autoplay, no visualiser. */
+  function initPlayer() {
     var button = document.querySelector("[data-midi]");
     if (!button) return;
 
     var bpm = 138;
     var stepDur = 60 / bpm / 4;
     var totalSteps = 64;
-
-    /* A minor, four bars, I-VI-III-VII. */
     var lead = [
       69, null, 72, null, 76, null, 74, null, 72, null, 76, null, 79, null, 76, null,
       77, null, 76, null, 74, null, 72, null, 69, null, 72, null, 74, null, 76, null,
       76, null, 79, null, 81, null, 79, null, 76, null, 72, null, 74, null, 76, null,
       74, null, 72, null, 71, null, 69, null, 67, null, 69, null, 72, null, null, null
     ];
-
     var bass = [
       45, null, 45, null, 57, null, 45, null, 45, null, 45, null, 52, null, 52, null,
       41, null, 41, null, 53, null, 41, null, 41, null, 41, null, 48, null, 48, null,
@@ -71,20 +28,19 @@
     var leadBus = null;
     var bassBus = null;
     var drumBus = null;
-    var noiseBuffer = null;
+    var noise = null;
     var timer = null;
     var nextTime = 0;
     var step = 0;
     var playing = false;
 
-    function midiToHz(note) {
+    function hz(note) {
       return 440 * Math.pow(2, (note - 69) / 12);
     }
 
-    function buildContext() {
+    function build() {
       var AudioCtor = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtor) return false;
-
       ctx = new AudioCtor();
 
       var compressor = ctx.createDynamicsCompressor();
@@ -96,23 +52,15 @@
 
       master = ctx.createGain();
       master.gain.value = 0.7;
-
       leadBus = ctx.createGain();
-      leadBus.gain.value = 1;
-
       bassBus = ctx.createGain();
-      bassBus.gain.value = 1;
-
       drumBus = ctx.createGain();
-      drumBus.gain.value = 1;
-
       leadBus.connect(master);
       bassBus.connect(master);
       drumBus.connect(master);
       master.connect(compressor);
       compressor.connect(ctx.destination);
 
-      /* A short echo makes the square lead feel like it is in a big room. */
       var delay = ctx.createDelay(1);
       delay.delayTime.value = stepDur * 3;
       var feedback = ctx.createGain();
@@ -125,13 +73,11 @@
       delay.connect(wet);
       wet.connect(master);
 
-      /* One second of noise for the hi-hat. */
-      noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
-      var data = noiseBuffer.getChannelData(0);
+      noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate);
+      var data = noise.getChannelData(0);
       for (var i = 0; i < data.length; i += 1) {
         data[i] = Math.random() * 2 - 1;
       }
-
       return true;
     }
 
@@ -139,7 +85,7 @@
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       osc.type = type;
-      osc.frequency.setValueAtTime(midiToHz(note), time);
+      osc.frequency.setValueAtTime(hz(note), time);
       gain.gain.setValueAtTime(0.0001, time);
       gain.gain.exponentialRampToValueAtTime(volume, time + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
@@ -165,7 +111,7 @@
 
     function hat(time, volume) {
       var source = ctx.createBufferSource();
-      source.buffer = noiseBuffer;
+      source.buffer = noise;
       var highpass = ctx.createBiquadFilter();
       highpass.type = "highpass";
       highpass.frequency.value = 6500;
@@ -179,45 +125,33 @@
       source.stop(time + 0.06);
     }
 
-    function scheduleStep(index, time) {
-      if (lead[index] !== null) {
-        tone(lead[index], time, stepDur * 1.65, "square", 0.075, leadBus);
-      }
-      if (bass[index] !== null) {
-        tone(bass[index], time, stepDur * 1.8, "triangle", 0.14, bassBus);
-      }
-      if (index % 2 === 0) {
-        hat(time, index % 4 === 0 ? 0.035 : 0.018);
-      }
-      if (index % 8 === 0) {
-        kick(time);
-      }
+    function schedule(index, time) {
+      if (lead[index] !== null) tone(lead[index], time, stepDur * 1.65, "square", 0.075, leadBus);
+      if (bass[index] !== null) tone(bass[index], time, stepDur * 1.8, "triangle", 0.14, bassBus);
+      if (index % 2 === 0) hat(time, index % 4 === 0 ? 0.035 : 0.018);
+      if (index % 8 === 0) kick(time);
     }
 
-    function scheduler() {
+    function tick() {
       while (nextTime < ctx.currentTime + 0.15) {
-        scheduleStep(step, nextTime);
+        schedule(step, nextTime);
         nextTime += stepDur;
         step = (step + 1) % totalSteps;
       }
     }
 
     function start() {
-      if (!ctx && !buildContext()) {
+      if (!ctx && !build()) {
         button.textContent = "No audio";
         button.disabled = true;
         return;
       }
-
-      if (ctx.state === "suspended") {
-        ctx.resume();
-      }
-
+      if (ctx.state === "suspended") ctx.resume();
       playing = true;
       step = 0;
       nextTime = ctx.currentTime + 0.06;
-      timer = window.setInterval(scheduler, 25);
-      button.textContent = "Stop";
+      timer = window.setInterval(tick, 25);
+      button.textContent = "Pause";
       button.setAttribute("aria-pressed", "true");
     }
 
@@ -230,11 +164,8 @@
     }
 
     button.addEventListener("click", function () {
-      if (playing) {
-        stop();
-      } else {
-        start();
-      }
+      if (playing) stop();
+      else start();
     });
 
     window.addEventListener("pagehide", function () {
@@ -242,51 +173,7 @@
     });
   }
 
-  /* ----------------------------------------------------------
-     "Pick one for me"
-     ---------------------------------------------------------- */
-
-  function initPick() {
-    var buttons = document.querySelectorAll("[data-pick]");
-    var ideas = Array.prototype.slice.call(document.querySelectorAll("[data-idea]"));
-    var status = document.getElementById("pick-status");
-
-    if (!buttons.length || !ideas.length) return;
-
-    var current = -1;
-
-    function pick() {
-      var next;
-      do {
-        next = Math.floor(Math.random() * ideas.length);
-      } while (ideas.length > 1 && next === current);
-
-      if (current >= 0) ideas[current].classList.remove("is-picked");
-      current = next;
-
-      var idea = ideas[current];
-      var title = idea.querySelector("h3");
-      idea.classList.add("is-picked");
-
-      if (status) {
-        status.textContent = "Picked: " + (title ? title.textContent : "this one") + ".";
-      }
-
-      idea.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "center"
-      });
-    }
-
-    Array.prototype.forEach.call(buttons, function (button) {
-      button.addEventListener("click", pick);
-    });
-  }
-
-  /* ----------------------------------------------------------
-     Guestbook — saved in this browser, no server, no tracking
-     ---------------------------------------------------------- */
-
+  /* Guestbook. Local to this browser, no server, no tracking. */
   function initGuestbook() {
     var form = document.querySelector("[data-guestbook]");
     var list = document.querySelector("[data-entries]");
@@ -297,9 +184,9 @@
     var locationInput = form.querySelector('[name="location"]');
     var websiteInput = form.querySelector('[name="website"]');
     var messageInput = form.querySelector('[name="message"]');
+    var empty = list.querySelector("[data-empty-entries]");
     var KEY = "retroverse.guestbook.v1";
     var saved = [];
-    var empty = list.querySelector("[data-empty-entries]");
 
     try {
       saved = JSON.parse(window.localStorage.getItem(KEY) || "[]");
@@ -316,11 +203,7 @@
       var date = new Date(iso);
       if (isNaN(date.getTime())) date = new Date();
       try {
-        return date.toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
-        });
+        return date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       } catch (err) {
         return "Sometime";
       }
@@ -339,7 +222,7 @@
 
       var meta = document.createElement("span");
       meta.className = "entry__meta";
-      meta.textContent = (entry.location ? "from " + entry.location + " · " : "") + formatDate(entry.date);
+      meta.textContent = (entry.location ? "from " + entry.location + " / " : "") + formatDate(entry.date);
 
       head.appendChild(name);
       head.appendChild(meta);
@@ -351,15 +234,15 @@
       article.appendChild(message);
 
       if (entry.website && /^https?:\/\//i.test(entry.website)) {
-        var linkLine = document.createElement("p");
-        linkLine.className = "entry__link";
+        var line = document.createElement("p");
+        line.className = "entry__link";
         var link = document.createElement("a");
         link.href = entry.website;
         link.textContent = entry.website;
         link.rel = "nofollow noopener";
         link.target = "_blank";
-        linkLine.appendChild(link);
-        article.appendChild(linkLine);
+        line.appendChild(link);
+        article.appendChild(line);
       }
 
       return article;
@@ -370,12 +253,10 @@
         list.insertBefore(entryNode(entry), list.firstChild);
       }
     });
-
     refreshEmpty();
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-
       var name = String(nameInput.value || "").trim().slice(0, 40);
       var location = String(locationInput.value || "").trim().slice(0, 40);
       var website = String(websiteInput.value || "").trim().slice(0, 120);
@@ -386,19 +267,12 @@
         return;
       }
 
-      var entry = {
-        name: name,
-        location: location,
-        website: website,
-        message: message,
-        date: new Date().toISOString()
-      };
-
+      var entry = { name: name, location: location, website: website, message: message, date: new Date().toISOString() };
       saved.push(entry);
       try {
         window.localStorage.setItem(KEY, JSON.stringify(saved));
       } catch (err) {
-        /* it still shows on this page even if storage is full */
+        /* The entry still shows on this page. */
       }
 
       list.insertBefore(entryNode(entry), list.firstChild);
@@ -415,7 +289,7 @@
         try {
           window.localStorage.removeItem(KEY);
         } catch (err) {
-          /* nothing to clear */
+          /* Nothing to clear. */
         }
         Array.prototype.forEach.call(list.querySelectorAll(".entry--local"), function (node) {
           node.remove();
@@ -426,26 +300,6 @@
     }
   }
 
-  /* ----------------------------------------------------------
-     Random old-web site
-     ---------------------------------------------------------- */
-
-  function initRandomSite() {
-    var button = document.querySelector("[data-random-site]");
-    if (!button) return;
-
-    var sites = Array.prototype.slice.call(document.querySelectorAll("[data-tour-site]"));
-    if (!sites.length) return;
-
-    button.addEventListener("click", function () {
-      var site = sites[Math.floor(Math.random() * sites.length)];
-      window.open(site.href, "_blank", "noopener");
-    });
-  }
-
-  initCounters();
-  initMidi();
-  initPick();
+  initPlayer();
   initGuestbook();
-  initRandomSite();
 })();

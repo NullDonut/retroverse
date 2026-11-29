@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,73 +8,58 @@
   <meta name="theme-color" content="#2B2B2E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Questions | Retroverse">
-  <meta property="og:description" content="Who can join, what counts as retro, and whether it costs anything.">
-  <meta property="og:image" content="img/computer.jpg">
+  <meta property="og:description" content="Questions about Retroverse, answered: who can join, what counts as retro, whether it costs anything, and more.">
+  <meta property="og:image" content="img/handheld.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-faq">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-
 <div class="site">
-
   <header class="masthead">
     <div class="masthead__inner">
-      <div class="masthead__top">
-        <a class="flag" href="https://hackclub.com/" aria-label="Hack Club">
-          <img src="img/flag-orpheus.svg" alt="Hack Club" width="72" height="41">
-        </a>
-        <div class="brand">
-          <a class="brand__name" href="index.html">RETROVERSE</a>
-          <p class="brand__tagline">Build something old. Get something old.</p>
-          <p class="brand__meta">A free Hack Club program for ages 13–18, anywhere.</p>
-        </div>
+      <div class="masthead__bar">
+        <a class="wordmark" href="index.html">RETROVERSE</a>
         <a class="button" href="https://rsvp.soon.it/retroverse/">RSVP</a>
       </div>
       <nav class="nav" aria-label="Main">
-        <a href="index.html">Home</a>
         <a href="index.html#how">How it works</a>
         <a href="ideas.html">Ideas</a>
         <a href="shop.html">Shop</a>
         <a href="faq.html" aria-current="page">Questions</a>
         <a href="guestbook.html">Guestbook</a>
-        <a href="links.html">Links</a>
       </nav>
     </div>
-    <div class="stripes" aria-hidden="true"></div>
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   </header>
-
   <main id="main" class="main">
-
-    <section class="section" aria-labelledby="faq-title">
+    <section class="section section--hero" aria-labelledby="faq-title">
       <h1 id="faq-title">Questions</h1>
-      <p class="lead">Everything we get asked. Click a question to open it. If yours is not here, ask on the <a href="https://hackclub.com/slack">Hack Club Slack</a>.</p>
+      <p class="lead">Nine questions. If yours is not here, ask on the <a href="https://hackclub.com/slack">Hack Club Slack</a>.</p>
     </section>
 
     <section class="section" aria-label="Questions and answers">
       <div class="faq">
         <details>
           <summary>Who can join?</summary>
-          <div class="answer"><p>Anyone aged 13 to 18, anywhere in the world. You do not need to be in a Hack Club.</p></div>
+          <div class="answer"><p>Anyone aged 13 to 18, anywhere. You do not need to be in a Hack Club.</p></div>
         </details>
         <details>
           <summary>Does it cost anything?</summary>
-          <div class="answer"><p>No. It is free.</p></div>
+          <div class="answer"><p>No. Retroverse is free.</p></div>
         </details>
         <details>
           <summary>What counts as retro?</summary>
-          <div class="answer">
-            <p>The look is the easiest place to start: pixels, beige plastic, old type, dithering. You can also set a limit and keep it. Four colours. Text only. A small file size. One font.</p>
-            <p>Real old hardware or software counts too: a machine from the attic, an emulator, a cassette, a terminal. If you are not sure, ask. We will tell you if an idea fits.</p>
-          </div>
+          <div class="answer"><p>The look, a limit you set yourself, or real old hardware or software. If you are unsure, ask.</p></div>
+        </details>
+        <details>
+          <summary>I have never coded. Can I still join?</summary>
+          <div class="answer"><p>Yes. A plain HTML page made to look like 1997 is a good first project. The Hack Club Slack can help with the rest.</p></div>
         </details>
         <details>
           <summary>Does it have to be a game?</summary>
           <div class="answer"><p>No. Websites, apps, command-line tools, music software, and hardware all count.</p></div>
-        </details>
-        <details>
-          <summary>I have never coded. Can I still join?</summary>
-          <div class="answer"><p>Yes. A plain HTML page made to look like 1997 is a good first project, and people on the <a href="https://hackclub.com/slack">Hack Club Slack</a> will help you.</p></div>
         </details>
         <details>
           <summary>How many projects can I ship?</summary>
@@ -86,47 +71,67 @@
         </details>
         <details>
           <summary>When does it start?</summary>
-          <div class="answer"><p>We have not set the date yet. <a href="https://rsvp.soon.it/retroverse/">RSVP</a> and we will tell you.</p></div>
+          <div class="answer"><p>The date is not set. RSVP and we will tell you.</p></div>
         </details>
         <details>
           <summary>What is Hack Club?</summary>
-          <div class="answer"><p><a href="https://hackclub.com/">Hack Club</a> is a nonprofit and a community of teenagers who make things. It has run programs like High Seas and Summer of Making.</p></div>
+          <div class="answer"><p>A nonprofit and a community of teenagers who make things. It has run programs like High Seas and Summer of Making.</p></div>
         </details>
       </div>
     </section>
 
     <section class="section" aria-labelledby="stuck-title">
       <h2 id="stuck-title">Still stuck</h2>
-      <p>Ask a human. The Hack Club Slack is full of people who have made the thing you are stuck on.</p>
+      <p>Ask on the Slack. Someone there has probably made the thing you are stuck on.</p>
       <div class="actions">
         <a class="button" href="https://hackclub.com/slack">Ask on Slack</a>
-        <a href="guestbook.html">Leave a note</a>
+        <a class="link-strong" href="guestbook.html">Leave a note</a>
       </div>
     </section>
-
   </main>
-
-  <div class="stripes" aria-hidden="true"></div>
   <footer class="footer">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="footer__inner">
-      <div class="footer__about">
-        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13–18, anywhere.</p>
-        <p>It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>. <a href="https://rsvp.soon.it/retroverse/">RSVP</a>.</p>
-      </div>
-      <div class="footer__meta">
+      <svg class="footer__cassette" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+        <rect class="cassette__shell" x="1" y="1" width="298" height="188" rx="2"/>
+        <rect class="cassette__label" x="16" y="14" width="268" height="88" rx="1"/>
+        <text class="cassette__wordmark" x="30" y="48">RETROVERSE</text>
+        <g>
+          <rect class="cassette__stripe--red" x="30" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--orange" x="90" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--green" x="150" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--teal" x="210" y="74" width="60" height="6"/>
+        </g>
+        <rect class="cassette__window" x="40" y="108" width="220" height="50" rx="1"/>
+        <path class="cassette__tape" d="M109 133h82"/>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="92" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M92 133V118M92 133l13 7.5M92 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="92" cy="133" r="4.5"/>
+        </g>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="208" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M208 133V118M208 133l13 7.5M208 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="208" cy="133" r="4.5"/>
+        </g>
+      </svg>
+      <div class="footer__text">
+        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13-18, anywhere. It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>.</p>
+        <ul class="footer__links">
+          <li><a href="https://rsvp.soon.it/retroverse/">RSVP</a></li>
+          <li><a href="links.html">Links</a></li>
+          <li><a href="links.html#credits">Photo credits</a></li>
+          <li><a href="https://github.com/NullDonut/retroverse">Source</a></li>
+        </ul>
         <div class="player">
-          <span class="player__label">Theme</span>
-          <button type="button" data-midi aria-pressed="false">Play</button>
+          <span class="player__name">Retroverse theme</span>
+          <button class="button button--shell" type="button" data-midi aria-pressed="false">Play</button>
         </div>
-        <p class="counter">Visitors: <span data-counter>000000</span></p>
-        <p class="footer__small">Last updated 29 November 2026. <a href="links.html#credits">Photo credits</a>.</p>
+        <p class="footer__meta">No tracking, no cookies. Last updated 29 November 2026.</p>
       </div>
     </div>
-    <p class="footer__note">No tracking, no cookies. The visitor counter is stored in your browser. <!-- OWNER: add your name or a personal note here if you want. --></p>
   </footer>
-
 </div>
-
 <script src="js/site.js"></script>
 </body>
 </html>

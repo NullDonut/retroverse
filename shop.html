@@ -1,86 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shop | Retroverse</title>
-  <meta name="description" content="The Retroverse shop is being stocked with handhelds, cassette players, film cameras, instant cameras, mechanical keyboards and stickers. Hours become tapes; tapes become gear.">
+  <meta name="description" content="The Retroverse shop is being stocked with handhelds, cassette players, film cameras and instant cameras. Hours become tapes; tapes become gear.">
   <meta name="theme-color" content="#2B2B2E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shop | Retroverse">
-  <meta property="og:description" content="Handhelds, cassette players, film cameras and instant cameras. Paid for in tapes.">
-  <meta property="og:image" content="img/handheld.jpg">
+  <meta property="og:description" content="The Retroverse shop is being stocked with handhelds, cassette players, film cameras and instant cameras. Hours become tapes; tapes become gear.">
+  <meta property="og:image" content="img/walkman.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="page-shop">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-
 <div class="site">
-
   <header class="masthead">
     <div class="masthead__inner">
-      <div class="masthead__top">
-        <a class="flag" href="https://hackclub.com/" aria-label="Hack Club">
-          <img src="img/flag-orpheus.svg" alt="Hack Club" width="72" height="41">
-        </a>
-        <div class="brand">
-          <a class="brand__name" href="index.html">RETROVERSE</a>
-          <p class="brand__tagline">Build something old. Get something old.</p>
-          <p class="brand__meta">A free Hack Club program for ages 13–18, anywhere.</p>
-        </div>
+      <div class="masthead__bar">
+        <a class="wordmark" href="index.html">RETROVERSE</a>
         <a class="button" href="https://rsvp.soon.it/retroverse/">RSVP</a>
       </div>
       <nav class="nav" aria-label="Main">
-        <a href="index.html">Home</a>
         <a href="index.html#how">How it works</a>
         <a href="ideas.html">Ideas</a>
         <a href="shop.html" aria-current="page">Shop</a>
         <a href="faq.html">Questions</a>
         <a href="guestbook.html">Guestbook</a>
-        <a href="links.html">Links</a>
       </nav>
     </div>
-    <div class="stripes" aria-hidden="true"></div>
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   </header>
-
   <main id="main" class="main">
-
-    <section class="section" aria-labelledby="shop-title">
+    <section class="section section--hero" aria-labelledby="shop-title">
       <h1 id="shop-title">Shop</h1>
-      <p class="lead">The shop is still being stocked. These are the kinds of items planned; final items and prices are not set yet.</p>
+      <p class="lead">The shop is still being stocked. These are the kinds of items planned. Final items and prices are not set.</p>
     </section>
 
     <section class="section" aria-labelledby="items-title">
       <h2 id="items-title">Planned items</h2>
-      <ul class="products products--four">
-        <li class="product">
-          <img src="img/handheld.jpg" alt="An original grey Game Boy" width="825" height="991" loading="lazy">
-          <h3>Handhelds</h3>
-          <p>Handheld game consoles.</p>
-          <p class="price">Price not set.</p>
+      <ul class="products">
+        <li>
+          <figure class="product">
+            <img src="img/handheld.webp" alt="A grey handheld game console with a dark screen" width="800" height="600" loading="lazy">
+            <figcaption>Handheld console.</figcaption>
+          </figure>
         </li>
-        <li class="product">
-          <img src="img/walkman.jpg" alt="A black Sony Walkman cassette player" width="768" height="1024" loading="lazy">
-          <h3>Cassette players</h3>
-          <p>Portable cassette players.</p>
-          <p class="price">Price not set.</p>
+        <li>
+          <figure class="product">
+            <img src="img/walkman.webp" alt="A black portable cassette player with a silver edge" width="800" height="600" loading="lazy">
+            <figcaption>Cassette player.</figcaption>
+          </figure>
         </li>
-        <li class="product">
-          <img src="img/camera.jpg" alt="A silver and brown Kodak 35mm camera" width="1024" height="678" loading="lazy">
-          <h3>Film cameras</h3>
-          <p>35mm film cameras.</p>
-          <p class="price">Price not set.</p>
+        <li>
+          <figure class="product">
+            <img src="img/camera.webp" alt="A silver and brown 35mm film camera" width="800" height="600" loading="lazy">
+            <figcaption>35mm camera.</figcaption>
+          </figure>
         </li>
-        <li class="product">
-          <img src="img/instant.jpg" alt="A Polaroid instant camera with a rainbow stripe" width="754" height="778" loading="lazy">
-          <h3>Instant cameras</h3>
-          <p>Instant film cameras.</p>
-          <p class="price">Price not set.</p>
+        <li>
+          <figure class="product">
+            <img src="img/instant.webp" alt="A white instant camera" width="800" height="600" loading="lazy">
+            <figcaption>Instant camera.</figcaption>
+          </figure>
         </li>
       </ul>
-      <p class="note">Mechanical keyboards and stickers are also planned.</p>
-      <!-- OWNER: replace these stock photos with photos of the actual gear once the shop is stocked. -->
+      <p class="note">Photos are stock images. The real gear will replace them.</p>
     </section>
 
     <section class="section" aria-labelledby="tapes-title">
@@ -93,33 +80,54 @@
       <p>The shop is not final. If there is a piece of old gear you would trade your hours for, tell us on the <a href="https://hackclub.com/slack">Hack Club Slack</a> or in the <a href="guestbook.html">guestbook</a>.</p>
       <div class="actions">
         <a class="button" href="guestbook.html">Sign the guestbook</a>
-        <a href="https://hackclub.com/slack">Find us on Slack</a>
+        <a class="link-strong" href="https://hackclub.com/slack">Find us on Slack</a>
       </div>
+      <p class="note"><a href="links.html#credits">Photo credits</a></p>
     </section>
-
   </main>
-
-  <div class="stripes" aria-hidden="true"></div>
   <footer class="footer">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="footer__inner">
-      <div class="footer__about">
-        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13–18, anywhere.</p>
-        <p>It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>. <a href="https://rsvp.soon.it/retroverse/">RSVP</a>.</p>
-      </div>
-      <div class="footer__meta">
+      <svg class="footer__cassette" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+        <rect class="cassette__shell" x="1" y="1" width="298" height="188" rx="2"/>
+        <rect class="cassette__label" x="16" y="14" width="268" height="88" rx="1"/>
+        <text class="cassette__wordmark" x="30" y="48">RETROVERSE</text>
+        <g>
+          <rect class="cassette__stripe--red" x="30" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--orange" x="90" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--green" x="150" y="74" width="60" height="6"/>
+          <rect class="cassette__stripe--teal" x="210" y="74" width="60" height="6"/>
+        </g>
+        <rect class="cassette__window" x="40" y="108" width="220" height="50" rx="1"/>
+        <path class="cassette__tape" d="M109 133h82"/>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="92" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M92 133V118M92 133l13 7.5M92 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="92" cy="133" r="4.5"/>
+        </g>
+        <g class="cassette__spool">
+          <circle class="cassette__reel" cx="208" cy="133" r="17"/>
+          <path class="cassette__spoke" d="M208 133V118M208 133l13 7.5M208 133l-13 7.5"/>
+          <circle class="cassette__hub" cx="208" cy="133" r="4.5"/>
+        </g>
+      </svg>
+      <div class="footer__text">
+        <p><strong>Retroverse</strong> is a free Hack Club program for ages 13-18, anywhere. It is part of <a href="https://hackclub.com/">Hack Club</a>. Hours are tracked with <a href="https://hackatime.hackclub.com/">Hackatime</a>.</p>
+        <ul class="footer__links">
+          <li><a href="https://rsvp.soon.it/retroverse/">RSVP</a></li>
+          <li><a href="links.html">Links</a></li>
+          <li><a href="links.html#credits">Photo credits</a></li>
+          <li><a href="https://github.com/NullDonut/retroverse">Source</a></li>
+        </ul>
         <div class="player">
-          <span class="player__label">Theme</span>
-          <button type="button" data-midi aria-pressed="false">Play</button>
+          <span class="player__name">Retroverse theme</span>
+          <button class="button button--shell" type="button" data-midi aria-pressed="false">Play</button>
         </div>
-        <p class="counter">Visitors: <span data-counter>000000</span></p>
-        <p class="footer__small">Last updated 29 November 2026. <a href="links.html#credits">Photo credits</a>.</p>
+        <p class="footer__meta">No tracking, no cookies. Last updated 29 November 2026.</p>
       </div>
     </div>
-    <p class="footer__note">No tracking, no cookies. The visitor counter is stored in your browser. <!-- OWNER: add your name or a personal note here if you want. --></p>
   </footer>
-
 </div>
-
 <script src="js/site.js"></script>
 </body>
 </html>
