@@ -9,7 +9,7 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ----------------------------------------------------------
-     Hit counter (the sacred old-web institution)
+     Hit counter
      ---------------------------------------------------------- */
 
   function initCounters() {
@@ -35,25 +35,18 @@
     var total = String(base + extra).padStart(6, "0");
 
     Array.prototype.forEach.call(counters, function (el) {
-      el.textContent = "";
-      total.split("").forEach(function (digit) {
-        var span = document.createElement("span");
-        span.className = "digit";
-        span.textContent = digit;
-        el.appendChild(span);
-      });
+      el.textContent = total;
     });
   }
 
   /* ----------------------------------------------------------
-     Chiptune player — original theme, square waves and all
+     Chiptune player
      ---------------------------------------------------------- */
 
   function initMidi() {
     var button = document.querySelector("[data-midi]");
     if (!button) return;
 
-    var vizBars = document.querySelectorAll(".viz i");
     var bpm = 138;
     var stepDur = 60 / bpm / 4;
     var totalSteps = 64;
@@ -78,8 +71,6 @@
     var leadBus = null;
     var bassBus = null;
     var drumBus = null;
-    var analyser = null;
-    var freqData = null;
     var noiseBuffer = null;
     var timer = null;
     var nextTime = 0;
@@ -106,11 +97,6 @@
       master = ctx.createGain();
       master.gain.value = 0.7;
 
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 32;
-      analyser.smoothingTimeConstant = 0.72;
-      freqData = new Uint8Array(analyser.frequencyBinCount);
-
       leadBus = ctx.createGain();
       leadBus.gain.value = 1;
 
@@ -124,8 +110,7 @@
       bassBus.connect(master);
       drumBus.connect(master);
       master.connect(compressor);
-      compressor.connect(analyser);
-      analyser.connect(ctx.destination);
+      compressor.connect(ctx.destination);
 
       /* A short echo makes the square lead feel like it is in a big room. */
       var delay = ctx.createDelay(1);
@@ -217,25 +202,9 @@
       }
     }
 
-    function resetViz() {
-      Array.prototype.forEach.call(vizBars, function (bar) {
-        bar.style.height = "3px";
-      });
-    }
-
-    function drawViz() {
-      if (!playing || !analyser) return;
-      window.requestAnimationFrame(drawViz);
-      analyser.getByteFrequencyData(freqData);
-      Array.prototype.forEach.call(vizBars, function (bar, i) {
-        var value = freqData[i + 1] || 0;
-        bar.style.height = (3 + (value / 255) * 24).toFixed(1) + "px";
-      });
-    }
-
     function start() {
       if (!ctx && !buildContext()) {
-        button.textContent = "NO AUDIO :(";
+        button.textContent = "No audio";
         button.disabled = true;
         return;
       }
@@ -248,20 +217,16 @@
       step = 0;
       nextTime = ctx.currentTime + 0.06;
       timer = window.setInterval(scheduler, 25);
-      button.textContent = "[] STOP";
+      button.textContent = "Stop";
       button.setAttribute("aria-pressed", "true");
-      document.body.classList.add("is-playing");
-      drawViz();
     }
 
     function stop() {
       playing = false;
       window.clearInterval(timer);
       timer = null;
-      button.textContent = "> PLAY";
+      button.textContent = "Play";
       button.setAttribute("aria-pressed", "false");
-      document.body.classList.remove("is-playing");
-      resetViz();
     }
 
     button.addEventListener("click", function () {
@@ -275,8 +240,6 @@
     window.addEventListener("pagehide", function () {
       if (playing) stop();
     });
-
-    resetViz();
   }
 
   /* ----------------------------------------------------------
@@ -306,7 +269,7 @@
       idea.classList.add("is-picked");
 
       if (status) {
-        status.textContent = "picked: " + (title ? title.textContent : "this one") + ". go make it.";
+        status.textContent = "Picked: " + (title ? title.textContent : "this one") + ".";
       }
 
       idea.scrollIntoView({
@@ -336,12 +299,17 @@
     var messageInput = form.querySelector('[name="message"]');
     var KEY = "retroverse.guestbook.v1";
     var saved = [];
+    var empty = list.querySelector("[data-empty-entries]");
 
     try {
       saved = JSON.parse(window.localStorage.getItem(KEY) || "[]");
       if (!Array.isArray(saved)) saved = [];
     } catch (err) {
       saved = [];
+    }
+
+    function refreshEmpty() {
+      if (empty) empty.hidden = Boolean(list.querySelector(".entry"));
     }
 
     function formatDate(iso) {
@@ -352,9 +320,9 @@
           day: "2-digit",
           month: "short",
           year: "numeric"
-        }).toUpperCase();
+        });
       } catch (err) {
-        return "SOMETIME";
+        return "Sometime";
       }
     }
 
