@@ -282,8 +282,16 @@ p:last-child {
   text-decoration: none;
 }
 
+.button--shell {
+  background: transparent;
+  color: var(--label);
+  border-color: var(--label);
+}
+
 .button--shell:hover,
 .button--shell:active {
+  background: var(--label);
+  color: var(--ink);
   border-color: var(--label);
 }
 
