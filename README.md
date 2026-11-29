@@ -39,7 +39,7 @@ index.html, ideas.html, shop.html, faq.html, guestbook.html, links.html
 css/style.css        all styling, no framework
 js/site.js           player and guestbook, no dependencies
 fonts/               Zilla Slab 600 and 700, plus the OFL licence
-img/                 four treated product photos (WebP)
+img/                 four treated product photos (WebP) and og.jpg
 favicon.svg          cassette-label icon
 ```
 
