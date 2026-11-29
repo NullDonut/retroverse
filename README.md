@@ -2,7 +2,7 @@
 
 A hand-coded, late-90s-style homepage for [Retroverse](https://theabdullahsaleem.github.io/Retroverse/), a free Hack Club YSWS for ages 13–18. Build something that feels like another decade, ship it, and trade your hours for real retro gear.
 
-The original site is clean and modern. This version is a love letter to Geocities, personal homepages, tiled starfields, guestbooks, webrings and 88×31 buttons. It is still the same program.
+The original site is clean and modern. This version is a beige C64-ish personal homepage with a guestbook, a chiptune, a hit counter, and an 88×31 button. It is still the same program.
 
 ## Run it
 
@@ -18,20 +18,19 @@ Then visit <http://127.0.0.1:4173>.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: hero, news, how it works, ideas, shop preview, questions, RSVP |
-| `ideas.html` | All eight project ideas, retro rules, and a "pick one for me" button |
-| `shop.html` | The shop, the tape economy, and the wishlist |
-| `faq.html` | All nine questions, answered |
-| `guestbook.html` | A working browser-local guestbook |
+| `index.html` | Home: notebook welcome, terminal news, how it works table, six ideas, shop preview, questions, RSVP |
+| `ideas.html` | All eight project ideas, the rules, and a "pick one for me" button |
+| `shop.html` | Five shop items, the tape receipt, and the wishlist |
+| `faq.html` | All nine questions, answered with different amounts of detail |
+| `guestbook.html` | A working browser-local guestbook with sample entries |
 | `links.html` | Sites we like, a button to steal, and full credits |
 
 ## The interactive bits
 
-- **Chiptune player** — an original four-bar loop generated with the Web Audio API. Square lead, triangle bass, noise hats. Click `▶ PLAY`; no autoplay.
+- **Chiptune player** — an original four-bar loop generated with the Web Audio API. Square lead, triangle bass, noise hats. Click `> PLAY`; no autoplay.
 - **Hit counter** — stored in `localStorage`, incremented once per browser session. It starts at 1337.
-- **Guestbook** — entries are saved in `localStorage` and rendered safely with `textContent`. No server, no tracking. Seeded entries are in the HTML.
+- **Guestbook** — entries are saved in `localStorage` and rendered safely with `textContent`. No server, no tracking. Sample entries are in the HTML.
 - **Pick one for me** — picks a random idea and highlights it.
-- **Sparkle cursor trail** — on by default for mouse users; there is a toggle in the sidebar. Disabled for touch and reduced-motion users.
 - **Old web tour** — the random button on the links page opens one of the listed sites.
 
 ## Structure
@@ -40,9 +39,18 @@ Then visit <http://127.0.0.1:4173>.
 index.html, ideas.html, shop.html, faq.html, guestbook.html, links.html
 css/style.css        all styling, no framework
 js/site.js           all behaviour, no dependencies
-img/                 photos + Hack Club flag + 88×31 button
+img/                 photos, Hack Club flag, floppy mascot, 88×31 button
 favicon.svg          pixel floppy disk
 ```
+
+## Personalize it
+
+The site is set up so the owner can make it theirs without touching the layout:
+
+- Replace the dashed `PHOTO GOES HERE` box in the sidebar with a real webmaster photo.
+- Swap the sample guestbook entries for real ones from the original site.
+- Add an inside joke to the news terminal or the sticky note. The cassette-deck entry is a placeholder for exactly that.
+- Change the "about me" line and the signature if you want a name on the page.
 
 ## Credits
 

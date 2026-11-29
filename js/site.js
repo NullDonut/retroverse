@@ -248,7 +248,7 @@
       step = 0;
       nextTime = ctx.currentTime + 0.06;
       timer = window.setInterval(scheduler, 25);
-      button.textContent = "■ STOP";
+      button.textContent = "[] STOP";
       button.setAttribute("aria-pressed", "true");
       document.body.classList.add("is-playing");
       drawViz();
@@ -258,7 +258,7 @@
       playing = false;
       window.clearInterval(timer);
       timer = null;
-      button.textContent = "▶ PLAY";
+      button.textContent = "> PLAY";
       button.setAttribute("aria-pressed", "false");
       document.body.classList.remove("is-playing");
       resetViz();
@@ -277,68 +277,6 @@
     });
 
     resetViz();
-  }
-
-  /* ----------------------------------------------------------
-     Cursor sparkles (turn them off if they get too much)
-     ---------------------------------------------------------- */
-
-  function initSparkles() {
-    var toggle = document.querySelector("[data-sparkles]");
-    if (!toggle) return;
-
-    var KEY = "retroverse.sparkles";
-    var colors = ["#ffd400", "#ff2fb3", "#7fffd4", "#ffffff", "#b44bff"];
-    var finePointer = window.matchMedia("(pointer: fine)").matches;
-    var on = true;
-    var last = 0;
-
-    try {
-      on = window.localStorage.getItem(KEY) !== "off";
-    } catch (err) {
-      on = true;
-    }
-
-    function render() {
-      toggle.textContent = on ? "✦ sparkles: on" : "✦ sparkles: off";
-      toggle.setAttribute("aria-pressed", String(on));
-    }
-
-    function spawn(x, y) {
-      var spark = document.createElement("span");
-      var size = 3 + Math.random() * 5;
-      spark.className = "sparkle";
-      spark.style.left = x + "px";
-      spark.style.top = y + "px";
-      spark.style.width = size.toFixed(0) + "px";
-      spark.style.height = size.toFixed(0) + "px";
-      spark.style.background = colors[Math.floor(Math.random() * colors.length)];
-      spark.style.setProperty("--dx", (Math.random() * 28 - 14).toFixed(0) + "px");
-      document.body.appendChild(spark);
-      window.setTimeout(function () {
-        spark.remove();
-      }, 760);
-    }
-
-    document.addEventListener("pointermove", function (event) {
-      if (!on || !finePointer || reduceMotion || event.pointerType === "touch") return;
-      var now = window.performance.now();
-      if (now - last < 55) return;
-      last = now;
-      spawn(event.clientX, event.clientY);
-    }, { passive: true });
-
-    toggle.addEventListener("click", function () {
-      on = !on;
-      try {
-        window.localStorage.setItem(KEY, on ? "on" : "off");
-      } catch (err) {
-        /* no storage, no problem */
-      }
-      render();
-    });
-
-    render();
   }
 
   /* ----------------------------------------------------------
@@ -368,7 +306,7 @@
       idea.classList.add("is-picked");
 
       if (status) {
-        status.textContent = "Picked: " + (title ? title.textContent : "this one") + ". Now go make it.";
+        status.textContent = "picked: " + (title ? title.textContent : "this one") + ". go make it.";
       }
 
       idea.scrollIntoView({
@@ -474,7 +412,7 @@
       var message = String(messageInput.value || "").trim().slice(0, 500);
 
       if (!name || !message) {
-        if (status) status.textContent = "Please add a name and a message.";
+        if (status) status.textContent = "please add a name and a message.";
         return;
       }
 
@@ -495,13 +433,13 @@
 
       list.insertBefore(entryNode(entry), list.firstChild);
       form.reset();
-      if (status) status.textContent = "Thanks, " + name + "! Your entry is in the book.";
+      if (status) status.textContent = "thanks, " + name + ". you're in the book.";
     });
 
     var clear = document.querySelector("[data-clear-guestbook]");
     if (clear) {
       clear.addEventListener("click", function () {
-        if (!window.confirm("Remove the entries you signed in this browser?")) return;
+        if (!window.confirm("remove the entries you signed in this browser?")) return;
         saved = [];
         try {
           window.localStorage.removeItem(KEY);
@@ -511,7 +449,7 @@
         Array.prototype.forEach.call(list.querySelectorAll(".entry--local"), function (node) {
           node.remove();
         });
-        if (status) status.textContent = "Your entries were removed from this browser.";
+        if (status) status.textContent = "your entries were removed from this browser.";
       });
     }
   }
@@ -535,7 +473,6 @@
 
   initCounters();
   initMidi();
-  initSparkles();
   initPick();
   initGuestbook();
   initRandomSite();
